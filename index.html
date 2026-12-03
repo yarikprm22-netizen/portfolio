@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+    <html lang="ru">
+        <head>
+            <link rel="stylesheet" href="style.css">
+            <title>Portfolio</title>
+            <meta charset="UTF-8">
+            <meta name="viewport" content="width=device-width, initial-scale=1.0">
+          
+        </head>
+        <body>
+            <main class="container">
+                <div class="my-info">
+                    <h1 class="my-info-head">Обо мне</h1>
+                    <p class="my-info-text">
+                    Привет! Я начинающий фулл-стек разработчик из России, и я хочу <br>
+                    рассказать, с чего я начинаю и о моих мечтах, на которые я коплю,<br>
+                    чем я увлекаюсь и кто я!
+                    </p>
+                    <p class="about-me">
+                        Меня зовут Ярослав и мне 14 лет, я из Пермского края.<br>
+                        Я занимаюсь разработкой небольших сайтов на свои темы, обучаюсь<br>
+                        разработке Telegram-ботов на ЯП Python при помощи библиотеки Aiogram,<br>
+                        также изучаю C++ и Frontend-разработку. Я очень люблю играть на гитаре.<br>
+                        Сейчас коплю на электрогитары. Также в планах собрать себе компьютер, ведь<br> сейчас пишу на ноутбуке.
+                        С моим вишлистом вы можете ознакомиться по ссылочке: <a href="setup.html">Тут</a>
+
+                    </p>
+                </div>
+                <section class="Card-name"><h3>Мои направления в IT</h3></section>
+                <div class="skills-in-IT">
+                    <div class="Skills-card">
+                        <h4 class="Card-name">Python разработка</h4>
+                        <p class="Card-text">
+                            <ul>
+                                <li class="Card-UL">Знаю язык на уровне написания программ с ООП</li>
+                                <li class="Card-UL">Изучаю разработку Telegram-ботов через Aiogram 3</li>
+                                <li class="Card-UL">Учусь делать серверную часть для сайтов</li>
+                            </ul>
+                        </p>
+                    </div>
+                    <div class="Skills-card">
+                        <h4 class="Card-name">Frontend - разработка</h4>
+                        <p class="Card-text">
+                            <ul>
+                                <li class="Card-UL">Верстаю адаптивные сайты с нуля (Flexbox, медиазапросы)</li>
+                                <li class="Card-UL">Учусь создавать формы обратной связи и интерактивные<br> элементы на JavaScript.</li>
+                                <li class="Card-UL">Связываю многостраничные проекты и оптимизирую <br>отображение под мобильные устройства.</li>
+                            </ul>
+                        </p>
+                    </div>
+                    <div class="Skills-card">
+                        <h4 class="Card-name">C++</h4>
+                        <p class="Card-text">
+                            <ul>
+                                <li class="Card-UL">Понимаю работу типов данных, указателей и структур памяти.</li>
+                                <li class="Card-UL">Решаю алгоритмические задачи и осваиваю базовое ООП.</li>
+                            </ul>
+                        </p>
+                    </div>
+                    <div class="Skills-card">
+                        <h4 class="Card-name">3D - Моделирование</h4>
+                        <p class="Card-text">
+                            <ul>
+                                <li class="Card-UL">Изучаю создание 3D-моделей и базовую работу со сценами.</li>
+                                <li class="Card-UL">Готовлюсь применять 3D-графику для оформления сайтов и игр.</li>
+                            </ul>
+                        </p>
+                    </div>
+                </div>
+                <section class="contact-card">
+    <h2 class="contact-title">Связаться со мной</h2>
+    <p class="contact-subtitle">Есть задача по Telegram-боту или верстке? Оставьте заявку, и я отвечу в ближайшее время.</p>
+
+    <!-- Сообщение об успешной отправке (появится только после нажатия кнопки) -->
+        <div class="alert-success">
+            ✅ Спасибо! Ваша заявка сохранена в базу данных.
+        </div>
+
+    <form action="send_message" method="POST" class="contact-form">
+        <div class="form-row">
+            <div class="form-group">
+                <label for="username">Ваше имя</label>
+                <input type="text" id="username" name="username" placeholder="Например, Александр" required>
+            </div>
+
+            <div class="form-group">
+                <label for="contact">Telegram или Email</label>
+                <input type="text" id="contact" name="contact" placeholder="@username или mail@example.ru" required>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="message">Описание задачи</label>
+            <textarea id="message" name="message" rows="4" placeholder="Расскажите, какой бот или сайт вам нужен..." required></textarea>
+        </div>
+
+        <button type="submit" class="submit-btn">Отправить заявку</button>
+    </form>
+    </section>
+
+            </main>
+            <script src="scripts.js"></script>
+    </html>

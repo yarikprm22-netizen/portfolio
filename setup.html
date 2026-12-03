@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Мой Вишлист — Гитары и Сетап</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <main class="container">
+        <header class="top-nav">
+            <a href="index.html" class="back-link">← Вернуться на главную</a>
+        </header>
+
+
+        <!-- Шапка страницы с живым калькулятором -->
+        <section class="my-info setup-header">
+            <div class="setup-intro">
+                <h1 class="my-info-head">Мой Вишлист</h1>
+                <p class="my-info-text">Здесь собраны инструменты и оборудование, на которые я коплю. Отмечай позиции галочками, чтобы посчитать бюджет.</p>
+            </div>
+            
+            <div class="total-box">
+                <span class="total-label">Выбрано позиций: <strong id="selected-count">0</strong></span>
+                <div class="total-price-wrap">
+                    <span class="total-price" id="total-price">0</span> ₽
+                </div>
+                <button type="button" id="select-all-btn" class="select-all-btn">Выбрать всё</button>
+            </div>
+        </section>
+
+        <h2 class="Skills-name" style="margin-bottom: 24px;">Гитарный сетап и оборудование</h2>
+
+        <!-- Твой главный контейнер вишлиста -->
+        <section class="wish-list">
+
+            <!-- 1. Telecaster JET JT-300 LPB -->
+            <div class="wish-list-card">
+                <img src="jet jt-300lpb.jpg" alt="Telecaster" class="img-wishlist">
+
+                <div class="text-box">
+                    <h3 class="head-wishlist">Telecaster JET JT-300 LPB</h3>
+                    <p class="info-wishlist">Со своих первых накоплений я хочу купить электрогитару формы телекастер (Telecaster). Выбрал её за привлекательный цвет Lake Placid Blue, хорошую электронику и эргономичную форму.</p>
+                    <div class="wish-bottom">
+                        <span class="wish-price">22 800 ₽</span>
+                        <label class="wish-check">
+                            <input type="checkbox" class="item-checkbox" data-price="22800" checked>
+                            <span>В расчет</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2. Комбоусилитель YAMAHA THR10II -->
+            <div class="wish-list-card">
+                <img src="yamaha thr-100ii.jpg" alt="Telecaster" class="img-wishlist">
+
+                <div class="text-box">
+                    <h3 class="head-wishlist">Комбоусилитель YAMAHA THR10II</h3>
+                    <p class="info-wishlist">Хочу обновить свой простой комбик на что-то помощнее. Выбрал THR10II (25 000 – 30 000 ₽ за Б/У), потому что он относительно недорого стоит при огромном наборе функций и записи по USB.</p>
+                    <div class="wish-bottom">
+                        <span class="wish-price">~27 500 ₽</span>
+                        <label class="wish-check">
+                            <input type="checkbox" class="item-checkbox" data-price="27500" checked>
+                            <span>В расчет</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3. Stratocaster Jet JS-400 -->
+            <div class="wish-list-card">
+                <img src="jet js-400lpb.jpg" alt="Telecaster" class="img-wishlist">
+
+                <div class="text-box">
+                    <h3 class="head-wishlist">Stratocaster Jet JS-400</h3>
+                    <p class="info-wishlist">Для записи демок хочу докупить стратокастер Jet JS-400 в том же цвете LPB. Очень нравится оформление этой гитары, её электроника, а также материал грифа и корпуса.</p>
+                    <div class="wish-bottom">
+                        <span class="wish-price">23 000 ₽</span>
+                        <label class="wish-check">
+                            <input type="checkbox" class="item-checkbox" data-price="23000">
+                            <span>В расчет</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4. Ibanez GIO GRG-121DX-BKF -->
+            <div class="wish-list-card">
+                <img src="Ibanez gio.jpg" alt="Telecaster" class="img-wishlist">
+
+                <div class="text-box">
+                    <h3 class="head-wishlist">Ibanez GIO GRG-121DX-BKF</h3>
+                    <p class="info-wishlist">В качестве третьей электрогитары возьму этот суперстрат для плотного перегруза. Очень качественный гриф, мощная электроника и строгий внешний вид.</p>
+                    <div class="wish-bottom">
+                        <span class="wish-price">25 500 ₽</span>
+                        <label class="wish-check">
+                            <input type="checkbox" class="item-checkbox" data-price="25500">
+                            <span>В расчет</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 5. Электро-бас Squier Sonic P-Bass -->
+            <div class="wish-list-card">
+                <img src="squier p-bass.jpg" alt="Telecaster" class="img-wishlist">
+
+                <div class="text-box">
+                    <h3 class="head-wishlist">Электро-бас Squier Sonic P-Bass</h3>
+                    <p class="info-wishlist">Чтобы добавить живых низких частот в демки, возьму бас от суббренда Fender. Линейка Sonic унаследовала фирменную эргономику и отлично подходит для старта.</p>
+                    <div class="wish-bottom">
+                        <span class="wish-price">26 000 ₽</span>
+                        <label class="wish-check">
+                            <input type="checkbox" class="item-checkbox" data-price="26000">
+                            <span>В расчет</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 6. Трансакустическая гитара Kepma EAC OS1 BK -->
+            <div class="wish-list-card">
+                <img src="kepma eac.jpg" alt="Telecaster" class="img-wishlist">
+
+                <div class="text-box">
+                    <h3 class="head-wishlist">Трансакустика Kepma EAC OS1 BK</h3>
+                    <p class="info-wishlist">Акустика формы гранд-аудиториум с пьезодатчиком и встроенными эффектами Reverb, Delay и Chorus прямо из корпуса без подключения к комбику.</p>
+                    <div class="wish-bottom">
+                        <span class="wish-price">31 000 ₽</span>
+                        <label class="wish-check">
+                            <input type="checkbox" class="item-checkbox" data-price="31000">
+                            <span>В расчет</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <h2 class="Skills-name" style="margin-bottom: 24px;">Сборка ПК и Перефирия</h2>
+        <section class="wish-list">
+            <!--ПК сборка и перифирия-->
+            <div class="pc">
+                <img src="pc-sborka.jpeg" alt="PC" class="pc-img">
+
+                <div class="text-box-pc">
+                    <h3 class="pc head">Сборка ПК</h3>
+                    <p class="info-pc">
+                        Это та самая сборка ПК, о которой я говорил на прошлой странице.<br>
+                        При помощи нейросети я смог сгенерировать примерное изображение сборки.<br>
+                        Состав сборки: <ul>
+                            <li>Процессор: AMD Ryzen 7 7800x3d</li>
+                            <li>Мат. Плата: Gigabyte B850M Aorus Elite WiFi6 Ice</li>
+                            <li>ОЗУ: Adata XPG Lancer Blade 32 Gb</li>
+                            <li>SSD: Adata Legend 900 2 Tb</li>
+                            <li>Видеокарта: Palit GeForce RTX 5070 12 Gb Wh</li>
+                            <li>Блок Питания: 1ST Player NGDP Gold 850W Wh</li>
+                            <li>Охлаждение процессора: DeepCool AG620 G2 Wh</li>
+                            <li>Корпус: DeepCool CG530 Wh</li>
+                        </ul>
+                    </p>
+                    <div class="wish-bottom">
+                        <span class="wish-price">305 000 ₽</span>
+                        <label class="wish-check">
+                            <input type="checkbox" class="item-checkbox" data-price="305000">
+                            <span>В расчет</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+    </main>
+
+    <script src="scripts.js"></script>
+
+</body>
+</html>

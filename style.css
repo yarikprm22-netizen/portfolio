@@ -1,0 +1,611 @@
+* {
+    box-sizing: border-box;
+
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+body{
+    background-color:#47484b2b;
+    color: #e6edf3;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    padding: 40px 20px;
+
+}
+.my-info {
+    background-color: #e6edf3;
+    border: 1px solid #30363d;
+    border-left: 4px solid #3b82f6;
+    border-radius: 14px;
+    padding: 32px;
+    margin-bottom: 40px;
+
+}
+
+.my-info-head{
+    margin-top: 0;
+    font-size: 32px;
+    color:#0f172a;
+}
+
+.my-info-text {
+    color:#334155;
+}
+
+.about-me {
+    color:#334155;
+}
+
+.Url a:hover{
+    text-decoration: none;
+    color: #2563eb;
+    font-weight: 600;
+    text-decoration: underline;
+}
+
+.Card-name {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color:#0f172a;
+
+}
+
+.Card-UL {
+    font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color:#0f172a;
+}
+
+.Skills-name {
+    font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color:#0f172a;
+}
+
+.skills-in-IT {
+    display: flex;
+    align-items: stretch;
+    gap: 20px;
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+}
+
+.Skills-card {
+    flex: 1 1 0;
+    background-color: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 14px;
+    padding-left: 24px;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    opacity: 0;
+    transform: translateY(20px);
+}
+
+.Skills-card.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+
+
+
+
+
+
+
+
+/* Начальное состояние карточек до запуска JS-анимации */
+.Skills-card {
+    opacity: 0;
+    transform: translateY(25px);
+    cursor: pointer;
+    transition: opacity 0.5s ease, transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+/* Состояние после срабатывания JS (карточка плавно появляется) */
+.Skills-card.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Эффект при наведении мышки */
+.Skills-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.1);
+}
+
+/* Выделение карточки при клике */
+.Skills-card.active {
+    border: 2px solid #3b82f6;
+    background-color: #f8fafc;
+    box-shadow: 0 8px 20px rgba(59, 130, 246, 0.15);
+}
+
+
+
+
+
+
+/* === СТИЛИ СТРАНИЦЫ SETUP.HTML === */
+
+.top-nav {
+    margin-bottom: 20px;
+}
+
+.back-link {
+    display: inline-block;
+    text-decoration: none;
+    color: #2563eb;
+    font-weight: 600;
+    font-size: 16px;
+    transition: transform 0.2s ease;
+}
+
+.back-link:hover {
+    transform: translateX(-4px);
+    text-decoration: underline;
+}
+
+/* Шапка вишлиста с калькулятором */
+.setup-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 24px;
+}
+
+.setup-intro {
+    flex: 1;
+    min-width: 280px;
+}
+
+.total-box {
+    background-color: #ffffff;
+    border: 2px solid #3b82f6;
+    border-radius: 14px;
+    padding: 18px 24px;
+    text-align: right;
+    min-width: 240px;
+    box-shadow: 0 4px 12px rgba(59, 130, 246, 0.1);
+}
+
+.total-label {
+    display: block;
+    font-size: 14px;
+    color: #475569;
+    margin-bottom: 6px;
+}
+
+.total-price-wrap {
+    font-size: 28px;
+    font-weight: 700;
+    color: #0f172a;
+    margin-bottom: 10px;
+}
+
+.select-all-btn {
+    background-color: #eff6ff;
+    color: #2563eb;
+    border: 1px solid #bfdbfe;
+    border-radius: 8px;
+    padding: 6px 14px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.select-all-btn:hover {
+    background-color: #dbeafe;
+}
+
+/* Главный контейнер списка */
+.wish-list {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+}
+
+/* Карточка товара (нечетные: картинка слева, текст справа) */
+.wish-list-card {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    background-color: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-left: 5px solid #3b82f6;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
+    
+    /* Начальное состояние до появления при скролле */
+    opacity: 0;
+    transform: translateX(-30px);
+    transition: opacity 0.6s ease, transform 0.6s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+/* Четные карточки (зубцы: картинка справа, текст слева) */
+.wish-list > .wish-list-card:nth-child(even) {
+    flex-direction: row-reverse;
+    border-left: 1px solid #cbd5e1;
+    border-right: 5px solid #3b82f6;
+    transform: translateX(30px);
+}
+
+/* Класс видимости, который добавляет JS при прокрутке */
+.wish-list-card.visible {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+/* Подсветка карточки при включенной галочке */
+.wish-list-card.selected {
+    background-color: #f8fafc;
+    box-shadow: 0 8px 22px rgba(59, 130, 246, 0.12);
+}
+
+/* Картинка в полный рост без обрезки */
+.img-wishlist {
+    width: auto;
+    max-width: 260px;
+    height: 320px;
+    object-fit: contain;
+    flex-shrink: 0;
+    padding: 16px;
+    background-color: #ffffff;
+    transition: transform 0.3s ease;
+}
+
+.wish-list-card:hover .img-wishlist {
+    transform: scale(1.04);
+}
+
+/* Текстовый блок */
+.text-box {
+    flex: 1;
+    padding: 24px 32px;
+    color: #0f172a;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.head-wishlist {
+    margin: 0 0 12px 0;
+    font-size: 22px;
+    color: #0f172a;
+}
+
+.info-wishlist {
+    margin: 0 0 20px 0;
+    font-size: 16px;
+    line-height: 1.6;
+    color: #334155;
+}
+
+/* Нижняя панель с ценой и чекбоксом */
+.wish-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 16px;
+    border-top: 1px solid #e2e8f0;
+}
+
+.wish-price {
+    font-size: 20px;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+.wish-check {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    color: #2563eb;
+    user-select: none;
+    padding: 6px 12px;
+    border-radius: 8px;
+    background-color: #eff6ff;
+    transition: background-color 0.2s ease;
+}
+
+.wish-check:hover {
+    background-color: #dbeafe;
+}
+
+.wish-check input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    accent-color: #3b82f6;
+    cursor: pointer;
+}
+
+/* Адаптив под смартфоны */
+@media (max-width: 768px) {
+    .wish-list-card,
+    .wish-list > .wish-list-card:nth-child(even) {
+        flex-direction: column;
+        border-left: 1px solid #cbd5e1;
+        border-right: 1px solid #cbd5e1;
+        border-top: 5px solid #3b82f6;
+        transform: translateY(20px);
+    }
+
+    .wish-list-card.visible {
+        transform: translateY(0);
+    }
+
+    .img-wishlist {
+        max-width: 100%;
+        height: 260px;
+    }
+
+    .text-box {
+        padding: 20px;
+    }
+}
+
+/* === СТИЛИ ФОРМЫ ОБРАТНОЙ СВЯЗИ === */
+.contact-card {
+    background-color: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-left: 5px solid #3b82f6;
+    border-radius: 14px;
+    padding: 32px;
+    margin-top: 48px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
+}
+
+.contact-title {
+    margin: 0 0 8px 0;
+    font-size: 26px;
+    color: #0f172a;
+}
+
+.contact-subtitle {
+    margin: 0 0 24px 0;
+    font-size: 16px;
+    color: #475569;
+}
+
+/* Плашка об успешной отправке */
+.alert-success {
+    background-color: #dcfce7;
+    color: #166534;
+    border: 1px solid #86efac;
+    border-radius: 10px;
+    padding: 14px 18px;
+    margin-bottom: 20px;
+    font-weight: 600;
+}
+
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+/* Два верхних поля в один ряд на ПК */
+.form-row {
+    display: flex;
+    gap: 20px;
+}
+
+.form-group {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-group label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #334155;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 12px 14px;
+    background-color: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    font-size: 15px;
+    font-family: inherit;
+    color: #0f172a;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    outline: none;
+    background-color: #ffffff;
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+}
+
+.form-group textarea {
+    resize: vertical;
+}
+
+.submit-btn {
+    align-self: flex-start;
+    background-color: #3b82f6;
+    color: #ffffff;
+    border: none;
+    border-radius: 10px;
+    padding: 14px 28px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.submit-btn:hover {
+    background-color: #2563eb;
+    transform: translateY(-2px);
+}
+
+.submit-btn:active {
+    transform: translateY(0);
+}
+
+/* Адаптив формы под телефон */
+@media (max-width: 640px) {
+    .form-row {
+        flex-direction: column;
+    }
+    .submit-btn {
+        width: 100%;
+    }
+}
+
+.pc-img{
+    width: auto;
+    max-width: 380px;
+    height: 320px;
+    object-fit: contain;
+    flex-shrink: 0;
+    padding: 16px;
+    background-color: #ffffff;
+    transition: transform 0.3s ease;
+}
+
+.text-box-pc {
+    color:#0f172a;
+    font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    padding: 24px 32px;
+    font-size: 14.5px;
+    line-height: 1.45;
+
+}
+
+.pc{
+    background-color: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-left: 5px solid #3b82f6;
+    border-radius: 14px;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    overflow: hidden;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
+
+}
+
+.Skills-name{
+    margin-top: 48px;
+}
+/* === ПОЛНЫЙ АДАПТИВ ПОД СМАРТФОНЫ И ПЛАНШЕТЫ === */
+@media (max-width: 900px) {
+    /* На планшетах карточки стека встают по 2 в ряд */
+    .skills-in-IT {
+        flex-wrap: wrap;
+    }
+
+    .Skills-card {
+        flex: 1 1 calc(50% - 20px);
+    }
+}
+
+@media (max-width: 768px) {
+    /* Уменьшаем боковые поля экрана, чтобы дать карточкам больше ширины */
+    body {
+        padding: 20px 12px;
+    }
+
+    .container {
+        padding: 0 8px;
+    }
+
+    /* Компактные отступы и шрифты в приветствии и шапке вишлиста */
+    .my-info {
+        padding: 20px;
+        margin-bottom: 24px;
+    }
+
+    .my-info-head {
+        font-size: 24px;
+    }
+
+    /* Карточки стека на главной (index.html) выстраиваются в 1 столбик */
+    .skills-in-IT {
+        flex-direction: column;
+        gap: 16px;
+    }
+
+    .Skills-card {
+        flex: 1 1 100%;
+        padding: 18px 20px;
+    }
+
+    /* Блок калькулятора в шапке setup.html растягивается на всю ширину */
+    .setup-header {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .total-box {
+        width: 100%;
+        text-align: left;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+    }
+
+    .select-all-btn {
+        align-self: flex-start;
+    }
+
+    /* ВСЕ карточки (и гитары, и сборка ПК) перестраиваются в аккуратный столбик */
+    .wish-list-card,
+    .wish-list > .wish-list-card:nth-child(even),
+    .pc {
+        flex-direction: column;
+        align-items: stretch;
+        border-left: 1px solid #cbd5e1;
+        border-right: 1px solid #cbd5e1;
+        border-top: 5px solid #3b82f6;
+        transform: translateY(20px);
+    }
+
+    .wish-list-card.visible {
+        transform: translateY(0);
+    }
+
+    /* Картинки гитар и ПК занимают всю ширину верха карточки */
+    .img-wishlist,
+    .pc-img {
+        width: 100%;
+        max-width: 100%;
+        height: 240px;
+        padding: 16px;
+        border-bottom: 1px solid #e2e8f0;
+    }
+
+    /* Текстовая часть внутри всех карточек */
+    .text-box,
+    .text-box-pc {
+        padding: 18px 20px;
+    }
+
+    .head-wishlist {
+        font-size: 19px;
+    }
+
+    .info-wishlist {
+        font-size: 15px;
+    }
+
+    /* Нижняя панель с ценой и кнопкой «В расчет» */
+    .wish-bottom {
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+}

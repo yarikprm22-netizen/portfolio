@@ -609,3 +609,12 @@ body{
         gap: 12px;
     }
 }
+
+.submit-btn {
+    display: inline-block;       /* Чтобы у тега <a> нормально работали отступы и ширина */
+    text-align: center;          /* Текст строго по центру кнопки */
+    text-decoration: none;       /* Убираем подчеркивание ссылки */
+    white-space: nowrap;         /* Запрещаем словам переноситься и ломать высоту кнопки */
+    
+    /* Остальные твои стили (background-color, color, padding, border-radius и т.д.) */
+}
